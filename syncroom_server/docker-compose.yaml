@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: syncroom
+      POSTGRES_PASSWORD: "s9E3CeiPMjW9H8zevoC_EYCR4jEtiS6u"
+    volumes:
+      - syncroom_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "ih7B-0y51AQmglSxqaaUjezjxgIR1x4v"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: syncroom_test
+      POSTGRES_PASSWORD: "pR6Ge6aJshd5OfQzctDFBSahwJ5gndre"
+    volumes:
+      - syncroom_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "CDKRjHKDpUqHVNYDBPNY0vjrugwHhP1G"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  syncroom_data:
+  syncroom_test_data:
